@@ -1,0 +1,49 @@
+# Databricks Data Engineering Agent — Default Configuration
+# Override with environment variables or CLI arguments
+
+agent:
+  name: "databricks-data-engineering-agent"
+  version: "0.1.0"
+
+workspace:
+  # Set via DATABRICKS_HOST env var or --host CLI arg
+  host: ""
+  # Set via DATABRICKS_TOKEN env var or --token CLI arg
+  token: ""
+  auth_type: "pat"  # pat | oauth_m2m | profile
+
+defaults:
+  catalog: "main"
+  meta_schema: "agent_meta"
+  free_edition: true
+
+medallion:
+  layout: "schema_per_layer"  # schema_per_layer | catalog_per_layer
+  schemas:
+    bronze: "bronze"
+    silver: "silver"
+    gold: "gold"
+    meta: "agent_meta"
+
+pipeline:
+  default_load_type: "FULL"
+  default_write_mode: "UPSERT"
+  default_scd_type: "SCD1"
+  default_pk_strategy: "NATURAL"
+
+data_quality:
+  default_severity: "MEDIUM"
+  auto_suggest_rules: true
+  rule_types:
+    - NOT_NULL
+    - RANGE
+    - DATE
+    - STRING
+    - DOMAIN
+    - DUPLICATE
+
+audit:
+  enabled: true
+  log_to_table: true
+  log_to_file: true
+  log_directory: "agent_audit_logs"

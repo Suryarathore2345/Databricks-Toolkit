@@ -1,0 +1,100 @@
+# Data Quality Rule Templates
+# Used by the rule_generator to suggest DQ rules based on column patterns
+
+rule_templates:
+  not_null:
+    description: "Column must not be NULL"
+    expression: "{column} IS NOT NULL"
+    default_severity: "HIGH"
+    applies_to:
+      - primary_key
+      - required_field
+
+  unique:
+    description: "Column values must be unique"
+    expression: "COUNT(*) = COUNT(DISTINCT {column})"
+    default_severity: "HIGH"
+    applies_to:
+      - primary_key
+
+  range:
+    description: "Numeric value must be within bounds"
+    expression: "{column} BETWEEN {min} AND {max}"
+    default_severity: "MEDIUM"
+    applies_to:
+      - numeric
+
+  positive:
+    description: "Numeric value must be positive"
+    expression: "{column} > 0 OR {column} IS NULL"
+    default_severity: "MEDIUM"
+    applies_to:
+      - amount
+      - quantity
+      - count
+
+  date_not_future:
+    description: "Date/timestamp must not be in the future"
+    expression: "{column} <= current_timestamp()"
+    default_severity: "MEDIUM"
+    applies_to:
+      - timestamp
+      - date
+
+  date_reasonable:
+    description: "Date must be within a reasonable range"
+    expression: "{column} >= TO_TIMESTAMP('2000-01-01') AND {column} <= current_timestamp()"
+    default_severity: "LOW"
+    applies_to:
+      - timestamp
+      - date
+
+  string_not_empty:
+    description: "String must not be empty after trimming"
+    expression: "LENGTH(TRIM({column})) > 0 OR {column} IS NULL"
+    default_severity: "MEDIUM"
+    applies_to:
+      - required_string
+
+  email_format:
+    description: "Email must match basic format"
+    expression: "{column} RLIKE '^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\\\.[a-zA-Z]{{2,}}$' OR {column} IS NULL"
+    default_severity: "LOW"
+    applies_to:
+      - email
+
+  phone_format:
+    description: "Phone must be numeric with optional country code"
+    expression: "{column} RLIKE '^\\\\+?[0-9]{{7,15}}$' OR {column} IS NULL"
+    default_severity: "LOW"
+    applies_to:
+      - phone
+
+  domain:
+    description: "Value must be one of the allowed values"
+    expression: "{column} IN ({values}) OR {column} IS NULL"
+    default_severity: "MEDIUM"
+    applies_to:
+      - status
+      - enum
+
+  referential:
+    description: "Value must exist in a reference table"
+    expression: "{column} IN (SELECT {ref_column} FROM {ref_table})"
+    default_severity: "HIGH"
+    applies_to:
+      - foreign_key
+
+  freshness:
+    description: "Data must be recent (within N hours)"
+    expression: "MAX({column}) >= current_timestamp() - INTERVAL {hours} HOURS"
+    default_severity: "MEDIUM"
+    applies_to:
+      - freshness_check
+
+  row_count:
+    description: "Table must have at least N rows"
+    expression: "COUNT(*) >= {min_rows}"
+    default_severity: "HIGH"
+    applies_to:
+      - table_level

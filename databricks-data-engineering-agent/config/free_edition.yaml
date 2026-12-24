@@ -1,0 +1,39 @@
+# Databricks Free Edition — Limit Definitions
+# Used by FreeEditionGuard to validate operations
+
+limits:
+  sql_warehouses:
+    max_count: 1
+    max_size: "2X-Small"
+    description: "One SQL warehouse, limited to 2X-Small cluster size"
+
+  jobs:
+    max_concurrent_tasks: 5
+    description: "Max of 5 concurrent job tasks per account"
+
+  pipelines:
+    max_active_per_type: 1
+    description: "One active pipeline per pipeline type"
+
+  apps:
+    max_count: 3
+    description: "Up to 3 Databricks Apps per account"
+
+  lakebase:
+    max_projects: 1
+    description: "One Lakebase project per account"
+
+  compute:
+    type: "serverless_only"
+    custom_clusters: false
+    gpu_endpoints: false
+    description: "Only serverless compute; no custom configurations"
+
+  network:
+    outbound_restricted: true
+    description: "Outbound internet access restricted to trusted domains"
+
+  support:
+    sla: false
+    commercial_use: false
+    description: "No SLA, no commercial use"
