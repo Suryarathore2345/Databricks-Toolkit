@@ -1,0 +1,41 @@
+# Test Profile Configuration
+# Defines test datasets, expected outcomes, and cleanup policies.
+
+test_profiles:
+  unit:
+    description: "Local unit tests — no Databricks connection required"
+    requires_workspace: false
+    mock_responses: true
+
+  integration:
+    description: "Integration tests against a Databricks workspace"
+    requires_workspace: true
+    catalog: "main"
+    test_schema_prefix: "agent_test_"
+    cleanup_policy: "after_pass"  # after_pass | after_run | manual
+    max_rows_per_table: 1000
+    timeout_seconds: 300
+
+  acceptance:
+    description: "End-to-end acceptance tests for a capability"
+    requires_workspace: true
+    catalog: "main"
+    test_schema_prefix: "agent_acceptance_"
+    cleanup_policy: "manual"
+    timeout_seconds: 600
+
+  data_quality:
+    description: "DQ rule validation tests"
+    requires_workspace: true
+    catalog: "main"
+    test_schema: "agent_test_dq"
+    test_datasets:
+      - name: "valid_records"
+        rows: 100
+        expected_pass_rate: 1.0
+      - name: "invalid_records"
+        rows: 50
+        expected_pass_rate: 0.0
+      - name: "mixed_records"
+        rows: 200
+        expected_pass_rate: 0.7

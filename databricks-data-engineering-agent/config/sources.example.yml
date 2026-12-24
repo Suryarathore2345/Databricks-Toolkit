@@ -1,0 +1,52 @@
+# Source System Configuration
+# Copy to sources.yml and configure for your data sources.
+# This file is in .gitignore — never commit with real credentials.
+
+sources:
+  # File-based source example
+  - name: "sample_csv"
+    type: "file"
+    format: "csv"
+    location: "/Volumes/main/bronze/raw_files/"
+    options:
+      header: true
+      infer_schema: true
+      delimiter: ","
+    schedule: "manual"  # manual | daily | hourly
+
+  # API source example (Jira)
+  - name: "jira_issues"
+    type: "api"
+    base_url: "https://your-domain.atlassian.net/rest/api/3"
+    # Credentials from env vars: JIRA_EMAIL, JIRA_API_TOKEN
+    auth_type: "basic"
+    endpoints:
+      - path: "/search"
+        method: "GET"
+        pagination:
+          type: "offset"
+          page_size: 50
+          max_results: 1000
+        params:
+          jql: "project = YOUR_PROJECT ORDER BY updated DESC"
+          fields: "summary,status,assignee,created,updated,priority"
+    rate_limit:
+      requests_per_second: 5
+      retry_after_header: "Retry-After"
+    extraction:
+      mode: "incremental"  # full | incremental
+      watermark_field: "updated"
+      watermark_format: "ISO8601"
+    schedule: "daily"
+
+  # Database source example (placeholder)
+  # - name: "postgres_orders"
+  #   type: "jdbc"
+  #   driver: "org.postgresql.Driver"
+  #   # Connection string from env var: POSTGRES_JDBC_URL
+  #   tables:
+  #     - "public.orders"
+  #     - "public.customers"
+  #   extraction:
+  #     mode: "incremental"
+  #     watermark_field: "updated_at"

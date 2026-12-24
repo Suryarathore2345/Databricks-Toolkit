@@ -1,0 +1,1487 @@
+{
+  "workspace": {
+    "host": "https://dbc-93ce28fa-ce8d.cloud.databricks.com",
+    "cloud": "AWS",
+    "region": "us-east-2"
+  },
+  "user": {
+    "email": "suryarathore2345@gmail.com",
+    "display_name": null
+  },
+  "metastore": {
+    "name": "metastore_aws_us_east_2",
+    "id": "19cbda38-8a7f-4546-ba7b-14140fb05de8"
+  },
+  "catalogs": {
+    "workspace": {
+      "type": "CatalogType.MANAGED_CATALOG",
+      "schemas": [
+        {
+          "name": "cloud_security",
+          "table_count": 0,
+          "tables": []
+        },
+        {
+          "name": "default",
+          "table_count": 1,
+          "tables": [
+            {
+              "name": "agent_data_bronze",
+              "type": "TableType.MANAGED"
+            }
+          ]
+        },
+        {
+          "name": "endpoint",
+          "table_count": 0,
+          "tables": []
+        }
+      ]
+    },
+    "my_catalog": {
+      "type": "CatalogType.MANAGED_CATALOG",
+      "schemas": [
+        {
+          "name": "audit",
+          "table_count": 6,
+          "tables": [
+            {
+              "name": "agent_data_error_log",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "claim_data_error_log",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "customer_data_error_log",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "feedback_data_error_log",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "policy_data_error_log",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "premium_data_error_log",
+              "type": "TableType.MANAGED"
+            }
+          ]
+        },
+        {
+          "name": "bronze",
+          "table_count": 12,
+          "tables": [
+            {
+              "name": "agent_data_bronze",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "bronze_agent_data",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "bronze_claim_data",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "bronze_customer_data",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "bronze_feedback_data",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "bronze_policy_data",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "bronze_premium_data",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "claim_data_bronze",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "customer_data_bronze",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "feedback_data_bronze",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "policy_data_bronze",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "premium_data_bronze",
+              "type": "TableType.MANAGED"
+            }
+          ]
+        },
+        {
+          "name": "default",
+          "table_count": 0,
+          "tables": []
+        },
+        {
+          "name": "error_log",
+          "table_count": 5,
+          "tables": [
+            {
+              "name": "agent_data_error_log",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "claim_data_error_log",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "customer_data_error_log",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "feedback_data_error_log",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "policy_data_error_log",
+              "type": "TableType.MANAGED"
+            }
+          ]
+        },
+        {
+          "name": "gold",
+          "table_count": 6,
+          "tables": [
+            {
+              "name": "fact_policy",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "master_agent_data",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "master_claim_data",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "master_customer_data",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "master_feedback_data",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "master_premium_data",
+              "type": "TableType.MANAGED"
+            }
+          ]
+        },
+        {
+          "name": "raw",
+          "table_count": 0,
+          "tables": []
+        },
+        {
+          "name": "silver",
+          "table_count": 12,
+          "tables": [
+            {
+              "name": "agent_data_silver",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "claim_data_silver",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "customer_data_silver",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "feedback_data_silver",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "policy_data_silver",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "premium_data_silver",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "silver_agent_data",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "silver_claim_data",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "silver_customer_data",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "silver_feedback_data",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "silver_policy_data",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "silver_premium_data",
+              "type": "TableType.MANAGED"
+            }
+          ]
+        }
+      ]
+    },
+    "samples": {
+      "type": "CatalogType.SYSTEM_CATALOG",
+      "schemas": [
+        {
+          "name": "accuweather",
+          "table_count": 12,
+          "tables": [
+            {
+              "name": "forecast_daily_calendar_imperial",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "forecast_daily_calendar_metric",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "forecast_daynight_imperial",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "forecast_daynight_metric",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "forecast_hourly_imperial",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "forecast_hourly_metric",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "historical_daily_calendar_imperial",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "historical_daily_calendar_metric",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "historical_daynight_imperial",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "historical_daynight_metric",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "historical_hourly_imperial",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "historical_hourly_metric",
+              "type": "TableType.MANAGED"
+            }
+          ]
+        },
+        {
+          "name": "bakehouse",
+          "table_count": 6,
+          "tables": [
+            {
+              "name": "media_customer_reviews",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "media_gold_reviews_chunked",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "sales_customers",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "sales_franchises",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "sales_suppliers",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "sales_transactions",
+              "type": "TableType.MANAGED"
+            }
+          ]
+        },
+        {
+          "name": "databricks",
+          "table_count": 0,
+          "tables": []
+        },
+        {
+          "name": "healthverity",
+          "table_count": 1,
+          "tables": [
+            {
+              "name": "claims_sample_synthetic",
+              "type": "TableType.MANAGED"
+            }
+          ]
+        },
+        {
+          "name": "nyctaxi",
+          "table_count": 1,
+          "tables": [
+            {
+              "name": "trips",
+              "type": "TableType.MANAGED"
+            }
+          ]
+        },
+        {
+          "name": "sec",
+          "table_count": 0,
+          "tables": []
+        },
+        {
+          "name": "tpcds_sf1",
+          "table_count": 24,
+          "tables": [
+            {
+              "name": "call_center",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "catalog_page",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "catalog_returns",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "catalog_sales",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "customer",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "customer_address",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "customer_demographics",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "date_dim",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "household_demographics",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "income_band",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "inventory",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "item",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "promotion",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "reason",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "ship_mode",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "store",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "store_returns",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "store_sales",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "time_dim",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "warehouse",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "web_page",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "web_returns",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "web_sales",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "web_site",
+              "type": "TableType.MANAGED"
+            }
+          ]
+        },
+        {
+          "name": "tpcds_sf1000",
+          "table_count": 24,
+          "tables": [
+            {
+              "name": "call_center",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "catalog_page",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "catalog_returns",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "catalog_sales",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "customer",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "customer_address",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "customer_demographics",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "date_dim",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "household_demographics",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "income_band",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "inventory",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "item",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "promotion",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "reason",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "ship_mode",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "store",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "store_returns",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "store_sales",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "time_dim",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "warehouse",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "web_page",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "web_returns",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "web_sales",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "web_site",
+              "type": "TableType.MANAGED"
+            }
+          ]
+        },
+        {
+          "name": "tpch",
+          "table_count": 8,
+          "tables": [
+            {
+              "name": "customer",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "lineitem",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "nation",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "orders",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "part",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "partsupp",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "region",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "supplier",
+              "type": "TableType.MANAGED"
+            }
+          ]
+        },
+        {
+          "name": "tpch_sf1",
+          "table_count": 8,
+          "tables": [
+            {
+              "name": "customer",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "lineitem",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "nation",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "orders",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "part",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "partsupp",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "region",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "supplier",
+              "type": "TableType.MANAGED"
+            }
+          ]
+        },
+        {
+          "name": "tpch_sf10",
+          "table_count": 8,
+          "tables": [
+            {
+              "name": "customer",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "lineitem",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "nation",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "orders",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "part",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "partsupp",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "region",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "supplier",
+              "type": "TableType.MANAGED"
+            }
+          ]
+        },
+        {
+          "name": "tpch_sf100",
+          "table_count": 8,
+          "tables": [
+            {
+              "name": "customer",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "lineitem",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "nation",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "orders",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "part",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "partsupp",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "region",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "supplier",
+              "type": "TableType.MANAGED"
+            }
+          ]
+        },
+        {
+          "name": "tpch_sf1000",
+          "table_count": 8,
+          "tables": [
+            {
+              "name": "customer",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "lineitem",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "nation",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "orders",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "part",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "partsupp",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "region",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "supplier",
+              "type": "TableType.MANAGED"
+            }
+          ]
+        },
+        {
+          "name": "wanderbricks",
+          "table_count": 16,
+          "tables": [
+            {
+              "name": "amenities",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "booking_updates",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "bookings",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "clickstream",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "countries",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "customer_support_logs",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "destinations",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "employees",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "hosts",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "page_views",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "payments",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "properties",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "property_amenities",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "property_images",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "reviews",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "users",
+              "type": "TableType.MANAGED"
+            }
+          ]
+        }
+      ]
+    },
+    "project": {
+      "type": "CatalogType.MANAGED_CATALOG",
+      "schemas": [
+        {
+          "name": "data",
+          "table_count": 2,
+          "tables": [
+            {
+              "name": "tb_sql_commands",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "tb_sql_files",
+              "type": "TableType.MANAGED"
+            }
+          ]
+        },
+        {
+          "name": "default",
+          "table_count": 0,
+          "tables": []
+        }
+      ]
+    },
+    "assetbundles": {
+      "type": "CatalogType.MANAGED_CATALOG",
+      "schemas": [
+        {
+          "name": "bronze",
+          "table_count": 0,
+          "tables": []
+        },
+        {
+          "name": "default",
+          "table_count": 0,
+          "tables": []
+        }
+      ]
+    },
+    "system": {
+      "type": "CatalogType.SYSTEM_CATALOG",
+      "schemas": [
+        {
+          "name": "access",
+          "table_count": 12,
+          "tables": [
+            {
+              "name": "assistant_events",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "audit",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "clean_room_events",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "column_lineage",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "inbound_network",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "outbound_network",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "outbound_traffic",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "parent_groups_latest",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "principals_latest",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "table_lineage",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "workspace_entitlements_latest",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "workspaces_latest",
+              "type": "TableType.MANAGED"
+            }
+          ]
+        },
+        {
+          "name": "access_by_principal",
+          "table_count": 2,
+          "tables": [
+            {
+              "name": "clean_room_events",
+              "type": "TableType.VIEW"
+            },
+            {
+              "name": "workspaces_latest",
+              "type": "TableType.VIEW"
+            }
+          ]
+        },
+        {
+          "name": "ai",
+          "table_count": 0,
+          "tables": []
+        },
+        {
+          "name": "ai_gateway",
+          "table_count": 3,
+          "tables": [
+            {
+              "name": "cost",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "external_model_spend",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "usage",
+              "type": "TableType.MANAGED"
+            }
+          ]
+        },
+        {
+          "name": "ai_gateway_by_principal",
+          "table_count": 3,
+          "tables": [
+            {
+              "name": "cost",
+              "type": "TableType.VIEW"
+            },
+            {
+              "name": "external_model_spend",
+              "type": "TableType.VIEW"
+            },
+            {
+              "name": "usage",
+              "type": "TableType.VIEW"
+            }
+          ]
+        },
+        {
+          "name": "alert",
+          "table_count": 2,
+          "tables": [
+            {
+              "name": "alert_evaluation_history",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "alerts",
+              "type": "TableType.MANAGED"
+            }
+          ]
+        },
+        {
+          "name": "alert_by_principal",
+          "table_count": 2,
+          "tables": [
+            {
+              "name": "alert_evaluation_history",
+              "type": "TableType.VIEW"
+            },
+            {
+              "name": "alerts",
+              "type": "TableType.VIEW"
+            }
+          ]
+        },
+        {
+          "name": "billing",
+          "table_count": 3,
+          "tables": [
+            {
+              "name": "account_prices",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "list_prices",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "usage",
+              "type": "TableType.MANAGED"
+            }
+          ]
+        },
+        {
+          "name": "billing_by_principal",
+          "table_count": 2,
+          "tables": [
+            {
+              "name": "attributed_cost",
+              "type": "TableType.VIEW"
+            },
+            {
+              "name": "usage",
+              "type": "TableType.VIEW"
+            }
+          ]
+        },
+        {
+          "name": "compute",
+          "table_count": 5,
+          "tables": [
+            {
+              "name": "clusters",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "node_timeline",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "node_types",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "warehouse_events",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "warehouses",
+              "type": "TableType.MANAGED"
+            }
+          ]
+        },
+        {
+          "name": "compute_by_principal",
+          "table_count": 6,
+          "tables": [
+            {
+              "name": "clusters",
+              "type": "TableType.VIEW"
+            },
+            {
+              "name": "instance_events",
+              "type": "TableType.VIEW"
+            },
+            {
+              "name": "instance_pools",
+              "type": "TableType.VIEW"
+            },
+            {
+              "name": "node_timeline",
+              "type": "TableType.VIEW"
+            },
+            {
+              "name": "warehouse_events",
+              "type": "TableType.VIEW"
+            },
+            {
+              "name": "warehouses",
+              "type": "TableType.VIEW"
+            }
+          ]
+        },
+        {
+          "name": "connectors",
+          "table_count": 0,
+          "tables": []
+        },
+        {
+          "name": "lakeflow",
+          "table_count": 5,
+          "tables": [
+            {
+              "name": "job_run_timeline",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "job_task_run_timeline",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "job_tasks",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "jobs",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "pipelines",
+              "type": "TableType.MANAGED"
+            }
+          ]
+        },
+        {
+          "name": "lakeflow_by_principal",
+          "table_count": 7,
+          "tables": [
+            {
+              "name": "job_run_timeline",
+              "type": "TableType.VIEW"
+            },
+            {
+              "name": "job_task_run_timeline",
+              "type": "TableType.VIEW"
+            },
+            {
+              "name": "job_tasks",
+              "type": "TableType.VIEW"
+            },
+            {
+              "name": "jobs",
+              "type": "TableType.VIEW"
+            },
+            {
+              "name": "pipeline_events",
+              "type": "TableType.VIEW"
+            },
+            {
+              "name": "pipeline_update_timeline",
+              "type": "TableType.VIEW"
+            },
+            {
+              "name": "pipelines",
+              "type": "TableType.VIEW"
+            }
+          ]
+        },
+        {
+          "name": "lakeflow_pipeline_events_preview",
+          "table_count": 1,
+          "tables": [
+            {
+              "name": "pipeline_events",
+              "type": "TableType.MANAGED"
+            }
+          ]
+        },
+        {
+          "name": "mlflow",
+          "table_count": 3,
+          "tables": [
+            {
+              "name": "experiments_latest",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "run_metrics_history",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "runs_latest",
+              "type": "TableType.MANAGED"
+            }
+          ]
+        },
+        {
+          "name": "mlflow_by_principal",
+          "table_count": 3,
+          "tables": [
+            {
+              "name": "experiments_latest",
+              "type": "TableType.VIEW"
+            },
+            {
+              "name": "run_metrics_history",
+              "type": "TableType.VIEW"
+            },
+            {
+              "name": "runs_latest",
+              "type": "TableType.VIEW"
+            }
+          ]
+        },
+        {
+          "name": "query",
+          "table_count": 1,
+          "tables": [
+            {
+              "name": "history",
+              "type": "TableType.MANAGED"
+            }
+          ]
+        },
+        {
+          "name": "serving",
+          "table_count": 2,
+          "tables": [
+            {
+              "name": "endpoint_usage",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "served_entities",
+              "type": "TableType.MANAGED"
+            }
+          ]
+        },
+        {
+          "name": "sharing",
+          "table_count": 1,
+          "tables": [
+            {
+              "name": "materialization_history",
+              "type": "TableType.MANAGED"
+            }
+          ]
+        },
+        {
+          "name": "sharing_by_principal",
+          "table_count": 1,
+          "tables": [
+            {
+              "name": "materialization_history",
+              "type": "TableType.VIEW"
+            }
+          ]
+        },
+        {
+          "name": "skills",
+          "table_count": 0,
+          "tables": []
+        },
+        {
+          "name": "storage",
+          "table_count": 1,
+          "tables": [
+            {
+              "name": "predictive_optimization_operations_history",
+              "type": "TableType.MANAGED"
+            }
+          ]
+        },
+        {
+          "name": "storage_by_principal",
+          "table_count": 3,
+          "tables": [
+            {
+              "name": "auto_upgrade_operations_history",
+              "type": "TableType.VIEW"
+            },
+            {
+              "name": "predictive_optimization_operations_history",
+              "type": "TableType.VIEW"
+            },
+            {
+              "name": "table_metrics_history",
+              "type": "TableType.VIEW"
+            }
+          ]
+        },
+        {
+          "name": "tags",
+          "table_count": 1,
+          "tables": [
+            {
+              "name": "governed_tags",
+              "type": "TableType.MANAGED"
+            }
+          ]
+        }
+      ]
+    },
+    "data": {
+      "type": "CatalogType.MANAGED_CATALOG",
+      "schemas": [
+        {
+          "name": "date_dimension",
+          "table_count": 2,
+          "tables": [
+            {
+              "name": "date_dimension_table",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "tb_date_dimension",
+              "type": "TableType.MANAGED"
+            }
+          ]
+        },
+        {
+          "name": "default",
+          "table_count": 0,
+          "tables": []
+        },
+        {
+          "name": "input_data",
+          "table_count": 0,
+          "tables": []
+        },
+        {
+          "name": "output_data",
+          "table_count": 5,
+          "tables": [
+            {
+              "name": "department",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "employee",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "project",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "student",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "workers",
+              "type": "TableType.MANAGED"
+            }
+          ]
+        }
+      ]
+    },
+    "test_catalog": {
+      "type": "CatalogType.MANAGED_CATALOG",
+      "schemas": [
+        {
+          "name": "bronze",
+          "table_count": 10,
+          "tables": [
+            {
+              "name": "error_log_table",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "esk_vcdi_no",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "esk_vcsplit_tran",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "esk_vctransporter",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "esk_vctrip_detail",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "esk_vcveh_master",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "metadata_column_config",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "metadata_dq_config",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "metadata_silver_config",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "pipeline_audit_log",
+              "type": "TableType.MANAGED"
+            }
+          ]
+        },
+        {
+          "name": "default",
+          "table_count": 0,
+          "tables": []
+        },
+        {
+          "name": "meta",
+          "table_count": 5,
+          "tables": [
+            {
+              "name": "error_log_table",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "meta_data_quality",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "metadata_column_config",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "metadata_silver_config",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "pipeline_audit_log",
+              "type": "TableType.MANAGED"
+            }
+          ]
+        },
+        {
+          "name": "silver",
+          "table_count": 2,
+          "tables": [
+            {
+              "name": "di_no",
+              "type": "TableType.MANAGED"
+            },
+            {
+              "name": "transporter",
+              "type": "TableType.MANAGED"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "warehouses": [
+    {
+      "name": "Serverless Starter Warehouse",
+      "id": "311a4938a8029858",
+      "size": "2X-Small",
+      "state": "State.STOPPED"
+    }
+  ],
+  "jobs": [
+    {
+      "name": "Test_Job",
+      "id": 515393835031056
+    },
+    {
+      "name": "DEMO_CICD_job",
+      "id": 551073573720898
+    },
+    {
+      "name": "[dev suryarathore2345] Test_Job",
+      "id": 478769011221592
+    },
+    {
+      "name": "[dev suryarathore2345] DEMO_CICD_job",
+      "id": 198127468578233
+    }
+  ],
+  "pipelines": [],
+  "free_edition": {
+    "detected": true,
+    "indicators": {
+      "single_warehouse": true,
+      "warehouse_2xsmall": true,
+      "zero_pipelines": true
+    }
+  }
+}

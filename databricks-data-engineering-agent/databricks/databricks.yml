@@ -1,0 +1,30 @@
+# Databricks Asset Bundle (DABs) Definition
+# Deploy notebooks, pipelines, and jobs to the workspace
+
+bundle:
+  name: databricks-data-engineering-agent
+
+workspace:
+  host: ${var.workspace_host}
+
+variables:
+  workspace_host:
+    description: "Databricks workspace URL"
+  catalog:
+    description: "Target catalog"
+    default: "main"
+  test_schema_prefix:
+    description: "Prefix for agent test schemas"
+    default: "agent_test_"
+
+targets:
+  dev:
+    mode: development
+    default: true
+    workspace:
+      root_path: /Users/${workspace.current_user.userName}/.bundle/${bundle.name}/dev
+
+  test:
+    mode: development
+    workspace:
+      root_path: /Users/${workspace.current_user.userName}/.bundle/${bundle.name}/test

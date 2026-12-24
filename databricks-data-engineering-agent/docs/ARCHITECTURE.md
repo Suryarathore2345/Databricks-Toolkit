@@ -10,14 +10,17 @@
 
 This document describes the architecture of a **modular Databricks Data Engineering Agent** — a set of focused skills (sub-agents) coordinated by an orchestrator. Each skill is a self-contained capability that can operate independently or be composed into larger workflows.
 
-The agent covers seven domains:
-1. **Environment Discovery** — workspace introspection and capability mapping
-2. **Catalog Management** — Unity Catalog CRUD (catalogs, schemas, tables, volumes)
-3. **Medallion Pipelines** — metadata-driven Bronze→Silver→Gold pipeline generation
-4. **Data Ingestion** — file upload, API ingestion, and Auto Loader configuration
-5. **Data Quality** — expectations, validation rules, and quarantine patterns
-6. **Workflow Orchestration** — Jobs API for scheduling, dependencies, and monitoring
-7. **Documentation Agent** — auto-generated documentation with evidence trails
+The agent covers ten domains (ordered by implementation complexity):
+1. **Workspace Discovery & Readiness** — connect, authenticate, inspect, produce readiness report
+2. **SQL & Object Builder** — create and manage catalogs, schemas, Delta tables, views, volumes
+3. **Notebook Builder** — parameterised Python/SQL notebooks with reusable code
+4. **Data Quality Builder** — native expectations, standalone validation, DQX evaluation
+5. **Medallion Pipeline Builder** — Bronze → Silver → Gold with metadata and audit
+6. **SDP / Lakeflow Pipeline Builder** — declarative pipelines with expectations
+7. **API Ingestion Builder** — external API ingestion with pagination, retries, incremental state
+8. **Lakeflow Jobs / Workflow Builder** — multi-task jobs, scheduling, monitoring
+9. **Test & Evaluation Agent** — acceptance, negative, regression, operational tests
+10. **Documentation & Reporting Agent** — data dictionaries, lineage, quality reports, test reports
 
 ---
 
@@ -548,20 +551,29 @@ databricks-data-engineering-agent/
 
 ---
 
-## 10. Integration with Existing Work
+## 10. Workspace Context
 
-The agent is designed to complement the existing `Metadata Driven Medallion Framework/`:
+The agent is standalone and does not depend on any pre-existing framework in the repository.
 
-| Existing Component | Agent Integration |
-|---|---|
-| `metadata_silver_config` | Agent auto-generates config rows from source table introspection |
-| `metadata_column_config` | Agent generates column mappings with auto-detected types and transformations |
-| `meta_data_quality` | Agent suggests DQ rules based on column patterns and data profiling |
-| `pipeline_audit_log` | Agent reads audit data for documentation and monitoring |
-| `error_log_table` | Agent generates DQ reports from error records |
-| `Bronze to Silver.ipynb` | Agent generates new instances of this notebook pattern for additional source systems |
+**Discovered workspace state** (from live connection 2024-12-24):
 
-The agent does **not** replace the existing framework — it generates the metadata that drives it and extends the pattern to new source systems.
+| Catalog | Schemas | Tables | Domain |
+|---------|---------|--------|--------|
+| `workspace` | cloud_security, default, endpoint | 1 | General |
+| `my_catalog` | audit, bronze, silver, gold, error_log, raw | 36 | Insurance (agent, claim, customer, feedback, policy, premium) |
+| `project` | data | 2 | SQL utilities |
+| `assetbundles` | bronze | 0 | DABs testing |
+| `data` | date_dimension, input_data, output_data | 7 | Reference/test data |
+| `test_catalog` | bronze, meta, silver | 17 | Medallion testing (ESK vehicle/transport data) |
+| `samples` (system) | nyctaxi, tpcds, tpch, bakehouse, wanderbricks, etc. | 100+ | Databricks sample datasets |
+
+**Available for agent testing:**
+- `samples.nyctaxi.trips` — NYC Taxi trip data (good for medallion demo)
+- `samples.tpch.*` — TPC-H benchmark data (joins, aggregations)
+- `samples.bakehouse.*` — Bakehouse sales/reviews (customer analytics)
+- `samples.wanderbricks.*` — Travel booking data (complex relationships)
+
+**Agent's own namespace:** The agent will create `agent_test_*` schemas for its test resources, keeping them separate from existing data.
 
 ---
 

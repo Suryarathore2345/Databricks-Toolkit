@@ -1,0 +1,40 @@
+# Databricks Workspace Configuration
+# Copy to workspace.yml and fill in your values.
+# This file is in .gitignore — never commit with real values.
+
+workspace:
+  host: "https://your-workspace.cloud.databricks.com"
+  auth_type: "pat"  # pat | oauth_m2m | profile
+  # token is read from DATABRICKS_TOKEN env var, not stored here
+
+  # For OAuth M2M (service principal):
+  # auth_type: "oauth_m2m"
+  # client_id from DATABRICKS_CLIENT_ID env var
+  # client_secret from DATABRICKS_CLIENT_SECRET env var
+
+  # For CLI profile:
+  # auth_type: "profile"
+  # profile: "DEFAULT"
+
+catalog:
+  default: "main"
+  test_prefix: "agent_test_"
+
+medallion:
+  layout: "schema-per-layer"  # schema-per-layer | catalog-per-layer
+  bronze_schema: "bronze"
+  silver_schema: "silver"
+  gold_schema: "gold"
+  metadata_schema: "agent_meta"
+
+compute:
+  warehouse_id: null  # auto-discovered if null
+  free_edition: true  # enables guardrails
+
+agent:
+  max_retries: 3
+  retry_backoff_base: 2
+  operation_timeout_seconds: 300
+  max_concurrent_tasks: 5
+  audit_enabled: true
+  log_level: "INFO"

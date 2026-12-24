@@ -1,0 +1,31 @@
+# Dataset Manifest: NYC Taxi Trip Data
+# Source: Databricks samples catalog (pre-loaded)
+
+dataset:
+  name: "NYC Taxi Trips"
+  source: "samples.nyctaxi.trips"
+  source_type: "databricks_system_catalog"
+  licence: "Public domain (NYC TLC)"
+  download_date: "Pre-loaded in Databricks samples"
+  description: "NYC Taxi and Limousine Commission trip records"
+
+schema:
+  format: "Delta"
+  location: "samples.nyctaxi.trips"
+  notes: "Pre-loaded, no download required"
+
+suitability:
+  bronze_silver_gold: true
+  joins: false  # single table
+  aggregations: true  # trip counts, fare stats by date/location
+  duplicate_handling: true  # trip_id uniqueness
+  null_handling: true  # pickup/dropoff locations can be null
+  incremental_simulation: true  # filter by pickup_datetime
+  data_quality_testing: true  # fare amount ranges, date validation
+
+test_scenarios:
+  - "Bronze ingestion from samples catalog"
+  - "Silver: type standardisation, null handling, fare validation"
+  - "Gold: daily trip counts, average fares by zone"
+  - "DQ: fare_amount > 0, trip_distance > 0, dates not future"
+  - "Incremental: filter by pickup_datetime watermark"

@@ -1,0 +1,52 @@
+# Dataset Manifest: TPC-H Benchmark Data
+# Source: Databricks samples catalog (pre-loaded)
+
+dataset:
+  name: "TPC-H Benchmark"
+  source: "samples.tpch"
+  source_type: "databricks_system_catalog"
+  licence: "TPC benchmark, freely available"
+  download_date: "Pre-loaded in Databricks samples"
+  description: "Standard decision support benchmark with 8 related tables"
+
+tables:
+  - name: "customer"
+    description: "Customer master data"
+  - name: "lineitem"
+    description: "Order line items (largest table)"
+  - name: "nation"
+    description: "Nation reference data"
+  - name: "orders"
+    description: "Order headers"
+  - name: "part"
+    description: "Part master data"
+  - name: "partsupp"
+    description: "Part-supplier relationships"
+  - name: "region"
+    description: "Region reference data"
+  - name: "supplier"
+    description: "Supplier master data"
+
+scale_factors:
+  - "samples.tpch (default)"
+  - "samples.tpch_sf1 (1 GB)"
+  - "samples.tpch_sf10 (10 GB)"
+  - "samples.tpch_sf100 (100 GB — large, use with caution on Free Edition)"
+  - "samples.tpch_sf1000 (1 TB — too large for Free Edition testing)"
+
+suitability:
+  bronze_silver_gold: true
+  joins: true  # 8 related tables with foreign keys
+  aggregations: true  # revenue, quantity, discount analytics
+  duplicate_handling: true  # natural keys on each table
+  null_handling: true  # optional fields exist
+  incremental_simulation: true  # orderdate for orders, shipdate for lineitem
+  data_quality_testing: true  # referential integrity, range checks
+  referential_integrity: true  # customer → nation → region, orders → customer
+
+test_scenarios:
+  - "Bronze: ingest all 8 tables from samples"
+  - "Silver: type standardisation, referential integrity checks"
+  - "Gold: revenue by nation, top customers, shipping analysis"
+  - "DQ: FK integrity, positive amounts, valid dates"
+  - "Join testing: multi-table medallion pipeline"
